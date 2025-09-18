@@ -1,0 +1,7 @@
+langchain
+langchain-core
+langchain_community
+ortools
+pydantic
+streamlit
+ollama

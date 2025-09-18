@@ -1,0 +1,178 @@
+Production Optimization Model – Background and Specifications
+
+1. Business Background
+
+In today’s highly competitive manufacturing environment, companies must carefully plan production schedules to meet customer demand, manage operational costs, and efficiently utilize limited resources. The ability to make informed, data-driven decisions about what to produce, in what quantities, and when to produce it directly affects profitability and sustainability.
+
+This production optimization model has been developed to help businesses:
+
+- Maximize total profit by strategically allocating resources across multiple products.
+- Respond dynamically to changes in resource availability, customer demand, or market conditions.
+- Explore "what-if" scenarios to test the impact of different constraints or cost structures.
+- Reduce waste by ensuring that raw materials and labor are used optimally.
+- Provide structured decision support to planners, operations managers, and stakeholders.
+
+The model balances multiple objectives in a realistic production setting, where constraints on machine capacity, labor availability, and material supply limit what can be produced.
+
+2. Problem Context
+
+The manufacturing facility produces a set of products using shared resources such as machines, labor, and materials. Each product contributes differently to overall profit, consumes resources at different rates, and may have unique availability constraints.
+
+The planning team needs to decide:
+- How much of each product to manufacture during a given period.
+- Whether to increase or decrease production based on resource limits or business priorities.
+- How adjustments in one area (e.g., labor availability) affect profitability and feasibility.
+
+Additionally, the team may need to temporarily prohibit the production of specific items—for example, if raw materials are scarce or a product line is being phased out.
+
+This model serves as an interactive, scenario-based tool to evaluate trade-offs and develop actionable production plans.
+
+3. Data Overview
+
+The following data components are used in the model:
+
+A. Products
+Each product has attributes such as:
+- Profit per unit produced.
+- Resource consumption per unit produced.
+- Availability constraints (can be enabled or disabled as required).
+
+Example product list:
+- ProductA
+- ProductB
+- ProductC
+- ProductD
+- ProductE
+
+B. Resources
+The production process consumes various resources:
+- machine_hours: Available time on machines.
+- labor_hours: Available human labor hours.
+- material_units: Available raw materials.
+
+Current Resource Limits:
+- Machine Hours: 200 hours available
+- Labor Hours: 150 hours available  
+- Material Units: 100 units available
+
+Resource capacities can change based on operational shifts, supply chain disruptions, or other factors.
+
+C. Resource Usage Patterns
+Each product consumes resources differently, modeled through usage rates.
+
+Example (per unit produced):
+
+| Product  | Machine Hours | Labor Hours | Material Units |
+|--------- |-------------- |----------- |-------------- |
+| ProductA | 5             | 2          | 1             |
+| ProductB | 3             | 2          | 2             |
+| ProductC | 4             | 3          | 2             |
+| ProductD | 2             | 2          | 1             |
+| ProductE | 1             | 1          | 1             |
+
+D. Profit Coefficients
+Each product contributes differently to profitability.
+
+Example:
+
+| Product  | Profit per Unit |
+|--------- |--------------- |
+| ProductA | 50              |
+| ProductB | 40              |
+| ProductC | 45              |
+| ProductD | 30              |
+| ProductE | 25              |
+
+These values can be adjusted based on market conditions or management priorities.
+
+4. Constraints
+
+The optimization is subject to realistic operational constraints:
+
+A. Current Resource Constraints:
+- Machine Capacity: 200 hours maximum
+- Labor Availability: 150 hours maximum  
+- Material Supply: 100 units maximum
+
+B. Machine Capacity Constraint
+The total machine hours consumed across all products must not exceed the available machine capacity.
+
+C. Labor Availability Constraint
+The total labor hours required for all products must remain within the labor capacity.
+
+D. Material Supply Constraint
+Raw material consumption must not exceed available supply limits.
+
+E. Production Availability Constraint
+Some products may be temporarily prohibited from production if required by management, supply chain issues, or maintenance schedules.
+
+F. Non-Negativity Constraint
+The quantity of each product must be zero or positive.
+
+5. Objective Function
+
+The primary goal of the model is to maximize total profit:
+
+Maximize:
+  total_profit = sum(profit[p] * production_quantity[p] for all products p)
+
+Where:
+- profit[p] is the profit coefficient for product p.
+- production_quantity[p] is the decision variable representing how many units of product p to produce.
+
+This objective reflects the need to balance profitability with operational limitations.
+
+6. Assumptions
+
+The model operates under the following assumptions:
+
+- All input data (resource availability, usage rates, profits) are accurate and updated regularly.
+- Demand for products is either stable or predictable during the planning horizon.
+- Resources are shared across products and can be reallocated dynamically.
+- Partial production quantities are allowed (continuous variables), or integer solutions are enforced as required.
+- Disruptions such as machine breakdowns or supply chain delays are handled outside this model or through scenario adjustments.
+
+7. User Interaction – Two Modes of Engagement
+
+A. Model Specification Adjustments
+Users can request changes such as:
+- Increasing or decreasing resource limits.
+- Prohibiting certain products from production.
+- Adjusting profit coefficients.
+
+The model interprets structured inputs and applies changes dynamically.
+
+8. Input Interpretation and Robustness
+
+The model is designed to be tolerant of variations in user inputs:
+- Alternate spellings, abbreviations, and informal terms are mapped to standardized names.
+- Invalid or unrelated queries are gracefully handled by returning structured error responses.
+- Input validation ensures that only feasible, actionable requests are processed.
+
+9. Example Use Cases
+
+Example 1 – Resource Increase:
+  “Increase machine hours to 300 and labor hours to 150.”
+  → The model updates the resource limits accordingly.
+
+Example 2 – Prohibit Production:
+  “Stop making ProductB and ProductD.”
+  → The model disables these products for the current scenario.
+
+Example 3 – Adjust Profit:
+  “Set profit for ProductA to 55 and ProductC to 50.”
+  → The model updates the profit coefficients.
+
+Example 4 – General Query:
+  “What are the constraints in this optimization?”
+  → The model explains the resource constraints and availability limits.
+
+Example 5 – Invalid Input:
+  “How are you today?”
+  → The model responds with an error indicating that the input is out of scope.
+
+10. Conclusion
+
+This document serves as the foundational reference for interacting with the production optimization model. It ensures that structured requests are processed reliably while general questions are answered accurately using well-defined context.
+
+By adhering to this guide, users and the LLM can work together to explore, analyze, and improve production plans while handling uncertainties and ambiguities in a controlled manner.
